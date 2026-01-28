@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>🌾 Smart Crop Recommendation</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="glass-card">
+
+        <h1>🌱 Smart Crop Recommendation System</h1>
+        <p>AI-powered crop and soil intelligence platform</p>
+
+        <!-- Mode 2: Know ideal conditions -->
+        <h2>🌾 Know Ideal Conditions for a Crop</h2>
+        <form action="/recommend_conditions" method="post" class="crop-form">
+            <select name="crop" required>
+                <option value="">Select Crop</option>
+                <option value="rice">Rice</option>
+                <option value="wheat">Wheat</option>
+                <option value="maize">Maize</option>
+                <option value="cotton">Cotton</option>
+                <option value="sugarcane">Sugarcane</option>
+                <option value="banana">Banana</option>
+                <option value="apple">Apple</option>
+            </select>
+            <button type="submit">🌱 Show Best Conditions</button>
+        </form>
+
+        {% if crop_info %}
+        <div class="result-box">
+            <h2>🌱 Best Conditions for {{ selected_crop|capitalize }}</h2>
+            <p>🧪 Nitrogen (N): {{ crop_info.N }}</p>
+            <p>🧪 Phosphorus (P): {{ crop_info.P }}</p>
+            <p>🧪 Potassium (K): {{ crop_info.K }}</p>
+            <p>🌡️ Temperature: {{ crop_info.temperature }}</p>
+            <p>💧 Humidity: {{ crop_info.humidity }}</p>
+            <p>🧫 pH: {{ crop_info.ph }}</p>
+            <p>🌧️ Rainfall: {{ crop_info.rainfall }}</p>
+
+            <img src="/static/crops/{{ selected_crop }}.jpg" alt="crop image">
+        </div>
+        {% endif %}
+
+        <hr style="margin: 40px 0; opacity: 0.3;">
+
+        <!-- Mode 1: Predict best crop -->
+        <h2>🤖 Predict Best Crop for Your Soil</h2>
+
+        <form action="/predict" method="post">
+            <div class="form-grid">
+                <input type="number" step="any" name="N" placeholder="Nitrogen (N)" required>
+                <input type="number" step="any" name="P" placeholder="Phosphorus (P)" required>
+                <input type="number" step="any" name="K" placeholder="Potassium (K)" required>
+
+                <select name="temperature" required>
+                    <option value="">🌡️ Temperature</option>
+                    <option value="15">Cold (10-20°C)</option>
+                    <option value="25">Moderate (20-30°C)</option>
+                    <option value="35">Hot (30-40°C)</option>
+                </select>
+
+                <select name="humidity" required>
+                    <option value="">💧 Humidity</option>
+                    <option value="40">Low</option>
+                    <option value="60">Medium</option>
+                    <option value="80">High</option>
+                </select>
+
+                <select name="ph" required>
+                    <option value="">🧫 Soil pH</option>
+                    <option value="5.5">Acidic</option>
+                    <option value="7">Neutral</option>
+                    <option value="8.5">Alkaline</option>
+                </select>
+
+                <select name="rainfall" required>
+                    <option value="">🌧️ Rainfall</option>
+                    <option value="100">Low</option>
+                    <option value="200">Medium</option>
+                    <option value="300">High</option>
+                </select>
+            </div>
+
+            <button type="submit">🌾 Predict Best Crop</button>
+        </form>
+
+        {% if result %}
+        <div class="result-box">
+            <h2>✅ Recommended Crop: <span>{{ result|capitalize }}</span></h2>
+            <img src="/static/crops/{{ result }}.jpg" alt="crop image">
+        </div>
+        {% endif %}
+
+        {% if error %}
+        <div class="result-box">
+            <h2 style="color:red;">❌ {{ error }}</h2>
+        </div>
+        {% endif %}
+
+    </div>
+</div>
+
+</body>
+</html>
