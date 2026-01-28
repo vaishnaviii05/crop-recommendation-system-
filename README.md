@@ -95,6 +95,10 @@ Educational and academic projects
 
 Agriculture-based AI systems
 
+## Demo
+![crop output](https://github.com/user-attachments/assets/1d0296f5-e015-416d-bec0-e93fc85d7cc7)
+
+
 ## 👩‍💻 Author
 
 Vaishnavi Singh
